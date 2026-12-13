@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>TechTube Focus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="header">
+      <div class="brand-wrap">
+        <img src="../icons/icon-48.png" alt="" class="logo" width="28" height="28">
+        <div>
+          <h1 class="title">TechTube Focus</h1>
+          <p class="subtitle" id="live-stats">Coding &amp; Engineering Mode</p>
+        </div>
+      </div>
+      <label class="switch-control" aria-label="Enable TechTube Focus">
+        <input type="checkbox" role="switch" id="enabled" class="switch-input">
+        <span class="switch-track" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <section class="card" aria-labelledby="mode-heading">
+      <h2 id="mode-heading" class="section-title">Focus Mode</h2>
+      <div class="segmented" role="radiogroup" aria-labelledby="mode-heading">
+        <label class="seg-option">
+          <input type="radio" name="focusMode" value="filter" id="mode-filter">
+          <span>Tech Filter</span>
+        </label>
+        <label class="seg-option">
+          <input type="radio" name="focusMode" value="zen" id="mode-zen">
+          <span>Zen (No Feed/Sidebar)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="filters-heading">
+      <h2 id="filters-heading" class="section-title">Feed &amp; Distraction Controls</h2>
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>Filter Home &amp; Subscriptions to Tech</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="filterHome" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Filter Watch Sidebar to Tech</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="filterSidebar" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Filter Search Results to Tech</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="filterSearch" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Hide YouTube Shorts</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="hideShorts" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Hide Comments Section</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="hideComments" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Hide End-Screen &amp; Overlay Cards</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="hideEndscreens" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Hide Promos, Gaming &amp; News Shelves</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="hideClutterShelves" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Show Tech Topic Jump Bar</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="showTopicBar" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Watch Guard (Warn on Non-Tech Video)</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="watchGuard" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <label class="toggle-row">
+          <span>Auto-Redirect Home to Tech Feed</span>
+          <span class="switch-control">
+            <input type="checkbox" role="switch" id="redirectHomeToTech" class="switch-input">
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <details class="card custom-rules">
+      <summary class="section-title summary-btn">Custom Keywords &amp; Channels</summary>
+      <div class="rules-body">
+        <label class="field">
+          <span>Allow Keywords (comma-separated)</span>
+          <input type="text" id="customAllowKeywords" placeholder="e.g. zig, cuda, nvim, ros2">
+        </label>
+        <label class="field">
+          <span>Allow Channels (comma-separated)</span>
+          <input type="text" id="customAllowChannels" placeholder="e.g. Fireship, Tsoding">
+        </label>
+        <label class="field">
+          <span>Block Keywords (comma-separated)</span>
+          <input type="text" id="customBlockKeywords" placeholder="e.g. drama, reaction, vlog">
+        </label>
+        <div class="btn-row">
+          <button type="button" id="save-rules" class="btn primary">Save Rules</button>
+          <button type="button" id="reset-defaults" class="btn ghost">Reset</button>
+        </div>
+        <p class="save-status" id="save-status" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <button type="button" id="open-tech-yt" class="btn primary full">Open Tech &amp; Coding YouTube</button>
+    </footer>
+  </main>
+
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

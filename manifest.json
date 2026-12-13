@@ -1,0 +1,58 @@
+{
+  "manifest_version": 2,
+  "name": "TechTube Focus — Coding & Engineering Only",
+  "version": "1.0.0",
+  "description": "Keeps YouTube strictly focused on tech, coding, software engineering, and CS—removing Shorts, comments, and non-tech distractions.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "techtube-focus@kalu.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "src/defaults.js",
+      "src/background.js"
+    ]
+  },
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    },
+    "default_title": "TechTube Focus",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "js": [
+        "src/defaults.js",
+        "src/classifier.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
